@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDE PROPAGAR — Projeto Executivo e Gerencial 2026</title>
+<style>
+  :root{
+    --verde-escuro:#1b5e3f;
+    --verde:#2e8b57;
+    --verde-claro:#5cb85c;
+    --verde-muito-claro:#e8f5ec;
+    --abacaxi:#f2b705;
+    --abacaxi-claro:#fff6db;
+    --banana:#fcd34d;
+    --frutas:#9d2449;
+    --frutas-claro:#f7e3e9;
+    --mandioca:#a06a2c;
+    --mandioca-claro:#f4ead9;
+    --cinza:#475569;
+    --cinza-claro:#f1f5f9;
+    --texto:#23303a;
+    --branco:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--texto);
+    line-height:1.65;
+    background:#eef2f0;
+  }
+  .wrap{max-width:1080px;margin:0 auto;background:var(--branco);box-shadow:0 0 30px rgba(0,0,0,.08);}
+
+  /* ===== CAPA ===== */
+  .capa{
+    background:linear-gradient(135deg,var(--verde-escuro) 0%,var(--verde) 55%,var(--verde-claro) 100%);
+    color:#fff;padding:70px 50px 60px;position:relative;overflow:hidden;
+  }
+  .capa::after{
+    content:"";position:absolute;right:-80px;bottom:-80px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,255,255,.12) 0%,transparent 70%);border-radius:50%;
+  }
+  .badge-rede{
+    display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    padding:6px 18px;border-radius:30px;font-size:13px;letter-spacing:2px;font-weight:600;margin-bottom:22px;
+  }
+  .capa h1{font-size:54px;font-weight:800;letter-spacing:1px;line-height:1.05;margin-bottom:14px;}
+  .capa .sub{font-size:20px;font-weight:300;max-width:640px;opacity:.95;}
+  .frutas-icons{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2;}
+  .chip{
+    background:rgba(255,255,255,.92);color:var(--verde-escuro);font-weight:700;font-size:14px;
+    padding:9px 18px;border-radius:8px;display:flex;align-items:center;gap:8px;
+  }
+  .chip .dot{width:12px;height:12px;border-radius:50%;}
+  .meta-capa{
+    margin-top:42px;display:flex;gap:30px;flex-wrap:wrap;position:relative;z-index:2;
+    border-top:1px solid rgba(255,255,255,.3);padding-top:24px;
+  }
+  .meta-capa div{font-size:13px;}
+  .meta-capa span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.75;margin-bottom:3px;}
+  .meta-capa strong{font-size:16px;}
+
+  /* ===== FICHA TÉCNICA ===== */
+  .ficha{padding:0 50px;margin:-30px 0 0;position:relative;z-index:5;}
+  .ficha-card{
+    background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(27,94,63,.15);
+    border-top:5px solid var(--abacaxi);overflow:hidden;
+  }
+  .ficha-row{display:flex;border-bottom:1px solid #eef2f0;}
+  .ficha-row:last-child{border-bottom:none;}
+  .ficha-lbl{
+    flex:0 0 230px;background:var(--verde-muito-claro);padding:14px 20px;font-weight:700;
+    color:var(--verde-escuro);font-size:13px;text-transform:uppercase;letter-spacing:.5px;
+  }
+  .ficha-val{padding:14px 20px;font-size:14px;}
+
+  /* ===== SEÇÕES ===== */
+  section{padding:46px 50px;}
+  .sec-num{
+    display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;
+    background:var(--verde);color:#fff;font-weight:800;font-size:18px;margin-right:14px;flex-shrink:0;
+  }
+  h2{
+    display:flex;align-items:center;font-size:25px;color:var(--verde-escuro);margin-bottom:22px;
+    border-bottom:3px solid var(--verde-muito-claro);padding-bottom:14px;font-weight:800;
+  }
+  h3{font-size:18px;color:var(--verde);margin:24px 0 10px;font-weight:700;}
+  p{margin-bottom:14px;text-align:justify;}
+  .alt{background:var(--cinza-claro);}
+
+  /* destaque resumo */
+  .resumo-box{
+    background:linear-gradient(120deg,var(--verde-muito-claro),#fff);
+    border-left:6px solid var(--verde);border-radius:0 12px 12px 0;padding:24px 28px;
+  }
+
+  /* listas estilizadas */
+  ul.lista{list-style:none;margin:8px 0 8px;}
+  ul.lista li{
+    position:relative;padding:8px 0 8px 34px;border-bottom:1px dashed #e2e8ee;font-size:14.5px;
+  }
+  ul.lista li:last-child{border-bottom:none;}
+  ul.lista li::before{
+    content:"";position:absolute;left:6px;top:15px;width:14px;height:14px;border-radius:4px;
+    background:var(--abacaxi);transform:rotate(45deg);
+  }
+  ul.lista.verde li::before{background:var(--verde-claro);}
+  ul.lista.frutas li::before{background:var(--frutas);}
+
+  /* cards de objetivos */
+  .grid{display:grid;gap:16px;}
+  .grid-2{grid-template-columns:1fr 1fr;}
+  .grid-3{grid-template-columns:1fr 1fr 1fr;}
+  .card{
+    background:#fff;border:1px solid #e6ece9;border-radius:12px;padding:20px;
+    border-top:4px solid var(--verde);transition:transform .15s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.07);}
+  .card h4{color:var(--verde-escuro);font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .card p{font-size:13.5px;margin-bottom:0;}
+  .card .ic{
+    width:30px;height:30px;border-radius:8px;background:var(--verde-muito-claro);
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+  }
+
+  /* eixos metodologia */
+  .eixo{
+    display:flex;gap:18px;margin-bottom:16px;background:#fff;border-radius:12px;
+    border:1px solid #e6ece9;padding:18px 20px;align-items:flex-start;
+  }
+  .eixo .tag{
+    flex:0 0 70px;background:var(--verde);color:#fff;border-radius:10px;text-align:center;
+    padding:12px 4px;font-weight:800;font-size:13px;line-height:1.2;
+  }
+  .eixo .tag small{display:block;font-size:10px;font-weight:600;opacity:.85;}
+  .eixo h4{color:var(--verde-escuro);font-size:15.5px;margin-bottom:5px;}
+  .eixo p{font-size:13.5px;margin-bottom:0;}
+
+  /* PA cards */
+  .pa-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .pa{
+    border-radius:12px;padding:20px 22px;color:#fff;position:relative;overflow:hidden;
+  }
+  .pa h4{font-size:16px;margin-bottom:12px;font-weight:800;}
+  .pa ul{list-style:none;}
+  .pa ul li{padding:5px 0 5px 22px;position:relative;font-size:13px;}
+  .pa ul li::before{content:"▸";position:absolute;left:0;font-weight:bold;}
+  .pa-1{background:linear-gradient(135deg,#1b5e3f,#2e8b57);}
+  .pa-2{background:linear-gradient(135deg,#a06a2c,#c08a42);}
+  .pa-3{background:linear-gradient(135deg,#2e8b57,#5cb85c);}
+  .pa-4{background:linear-gradient(135deg,#0f766e,#0ea5a3);}
+  .pa-5{background:linear-gradient(135deg,#9d2449,#c1426b);}
+  .pa.full{grid-column:1 / -1;}
+
+  /* tabelas */
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+  th{background:var(--verde-escuro);color:#fff;padding:13px 14px;text-align:left;font-size:13px;letter-spacing:.3px;}
+  td{padding:12px 14px;border-bottom:1px solid #eef2f0;vertical-align:top;}
+  tr:nth-child(even) td{background:var(--cinza-claro);}
+  tr:hover td{background:var(--verde-muito-claro);}
+
+  /* cronograma */
+  .crono-cell{font-weight:700;text-align:center;border-radius:6px;padding:8px 4px;font-size:12px;color:#fff;}
+  .c1{background:#94a3b8;} .c2{background:#5cb85c;} .c3{background:#2e8b57;}
+  .c4{background:#1b5e3f;} .c5{background:#f2b705;color:#5a4400;}
+  .crono th{background:var(--verde);font-size:12px;text-align:center;}
+  .crono td:first-child{font-weight:700;color:var(--verde-escuro);background:var(--verde-muito-claro);}
+
+  /* governança org */
+  .gov-top{
+    background:var(--verde-escuro);color:#fff;text-align:center;padding:16px;border-radius:12px;
+    font-weight:800;font-size:16px;margin-bottom:8px;
+  }
+  .gov-line{height:22px;width:3px;background:var(--verde);margin:0 auto;}
+  .gov-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:8px;}
+  .gov-node{
+    background:#fff;border:1px solid #d8e6df;border-top:4px solid var(--abacaxi);border-radius:10px;padding:16px;text-align:center;
+  }
+  .gov-node strong{color:var(--verde-escuro);display:block;margin-bottom:6px;font-size:14.5px;}
+  .gov-node span{font-size:12.5px;color:var(--cinza);}
+
+  /* risco badges */
+  .badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;}
+  .b-alto{background:#c0392b;} .b-medio{background:var(--abacaxi);color:#5a4400;} .b-baixo{background:var(--verde-claro);}
+
+  /* indicadores destaque */
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .kpi{
+    background:linear-gradient(135deg,#fff,var(--verde-muito-claro));border:1px solid #d8e6df;
+    border-radius:14px;padding:22px 18px;text-align:center;border-bottom:5px solid var(--verde);
+  }
+  .kpi .big{font-size:34px;font-weight:800;color:var(--verde-escuro);line-height:1;}
+  .kpi .lbl{font-size:13px;color:var(--cinza);margin-top:8px;}
+
+  /* perenização */
+  .pere-flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:18px 0;}
+  .pere-step{
+    background:var(--abacaxi-claro);border:1px solid var(--abacaxi);border-radius:10px;padding:14px 18px;
+    text-align:center;font-size:13px;font-weight:600;color:#5a4400;flex:1;min-width:150px;
+  }
+  .arrow{color:var(--abacaxi);font-size:22px;font-weight:bold;}
+
+  /* refs */
+  .refs li{font-size:12.5px;word-break:break-word;padding:8px 0 8px 24px;}
+  .refs li::before{background:var(--cinza)!important;}
+
+  footer{background:var(--verde-escuro);color:#cfe4d8;text-align:center;padding:28px;font-size:13px;}
+  footer strong{color:#fff;}
+
+  @media(max-width:760px){
+    .capa h1{font-size:36px;}
+    .grid-2,.grid-3,.pa-grid,.gov-grid,.kpi-grid{grid-template-columns:1fr;}
+    .ficha-row{flex-direction:column;}
+    .ficha-lbl{flex:none;}
+    section{padding:34px 22px;}
+    .capa{padding:48px 24px;}
+    .ficha{padding:0 22px;}
+    table{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== CAPA ===================== -->
+  <div class="capa">
+    <span class="badge-rede">REDE INTEGRADA • EMBRAPA</span>
+    <h1>REDE PROPAGAR</h1>
+    <p class="sub">Projeto executivo e gerencial para produção e disponibilização de material propagativo <strong>rastreável</strong> de frutas vermelhas, abacaxi, banana e mandioca.</p>
+    <div class="frutas-icons">
+      <div class="chip"><span class="dot" style="background:#9d2449"></span>Frutas Vermelhas</div>
+      <div class="chip"><span class="dot" style="background:#f2b705"></span>Abacaxi</div>
+      <div class="chip"><span class="dot" style="background:#fcd34d"></span>Banana</div>
+      <div class="chip"><span class="dot" style="background:#a06a2c"></span>Mandioca</div>
+    </div>
+    <div class="meta-capa">
+      <div><span>Inspiração</span><strong>Reniva + Rede Ananás</strong></div>
+      <div><span>Prazo de execução</span><strong>5 anos (60 meses)</strong></div>
+      <div><span>Instituição líder</span><strong>Embrapa Mandioca e Fruticultura</strong></div>
+      <div><span>Versão</span><strong>11/06/2026</strong></div>
+    </div>
+  </div>
+
+  <!-- ===================== FICHA TÉCNICA ===================== -->
+  <div class="ficha">
+    <div class="ficha-card">
+      <div class="ficha-row">
+        <div class="ficha-lbl">Instituição líder</div>
+        <div class="ficha-val">Embrapa Mandioca e Fruticultura</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-lbl">Instituições participantes</div>
+        <div class="ficha-val">Embrapa Mandioca e Fruticultura • Embrapa Semiárido • Embrapa Clima Temperado • Campo Biotecnologia Vegetal e Comércio • Fundação de Apoio à Pesquisa Agropecuária Edmundo Gastal (Fapeg)</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-lbl">Palavras-chave</div>
+        <div class="ficha-val">material propagativo, rastreabilidade, biofábrica, frutas vermelhas, abacaxi, banana, mandioca, governança, parceria público-privada</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 1. RESUMO ===================== -->
+  <section>
+    <h2><span class="sec-num">1</span>Resumo executivo</h2>
+    <div class="resumo-box">
+      <p>A <strong>REDE PROPAGAR</strong> propõe estruturar, integrar e escalar uma rede multinstitucional para a produção, qualificação, rastreabilidade e disponibilização de explantes, mudas, talos e manivas-sementes de frutas vermelhas, abacaxi, banana e mandioca, com foco em qualidade genética e fitossanitária, eficiência operacional e sustentabilidade do modelo de oferta.</p>
+      <p>O projeto toma como referência a lógica de redes tecnológicas da <strong>Reniva</strong>, para mandioca, e da <strong>Rede Ananás</strong>, para abacaxi, adaptando esses aprendizados a um arranjo integrado que conecta pesquisa, biofábricas, jardins clonais, viveiros, unidades demonstrativas, parceiros privados e mecanismos digitais de rastreamento.</p>
+      <p style="margin-bottom:0;">O arranjo combina <strong>infraestrutura física, protocolos técnicos, governança, sistema digital de rastreabilidade e parcerias com o setor privado</strong> para transformar estruturas financiadas pelo projeto em uma rede com capacidade real de continuidade e expansão.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 2. JUSTIFICATIVA ===================== -->
+  <section class="alt">
+    <h2><span class="sec-num">2</span>Justificativa</h2>
+    <p>A disponibilidade regular de material propagativo com identidade genética comprovada e qualidade fitossanitária é fator crítico para a produtividade, a sanidade e a competitividade das cadeias de mandioca, banana, abacaxi e frutas vermelhas. A experiência da Embrapa com a <strong>Reniva</strong> evidencia o valor de redes organizadas para multiplicação e transferência de materiais propagativos com qualidade genética e fitossanitária, enquanto a <strong>Rede Ananás</strong> demonstra a viabilidade de organizar biofábricas, taleiros e agentes licenciados para ampliar o acesso contínuo a mudas de abacaxi de origem controlada — produzidas por micropropagação e manejadas como plantas-matrizes.</p>
+    <p>No caso da <strong>banana</strong>, publicações e orientações da Embrapa destacam que o uso de mudas de baixa qualidade, oriundas do próprio bananal ou de áreas vizinhas, eleva o risco de introdução e disseminação de pragas e doenças, comprometendo novos plantios. Para <strong>frutas vermelhas</strong>, a experiência acumulada da Embrapa Clima Temperado com bancos de matrizes, materiais propagativos e pequenas frutas reforça a necessidade de estruturas especializadas, protocolos harmonizados e controles sanitários consistentes.</p>
+    <p>A integração entre três Unidades da Embrapa, uma empresa privada com expertise em micropropagação e uma fundação com capacidade de gestão administrativo-financeira cria oportunidade concreta para implantar um modelo mais robusto de governança, escala produtiva, rastreabilidade e transferência de tecnologia. Além de ampliar a oferta de material propagativo rastreado, o projeto deve deixar como <strong>legado</strong> estruturas físicas, rotinas operacionais, base de dados, protocolos e um arranjo de negócios capaz de perenizar os investimentos por meio de parcerias com empresas privadas e/ou startups.</p>
+  </section>
+
+  <!-- ===================== 3. OBJETIVO GERAL ===================== -->
+  <section>
+    <h2><span class="sec-num">3</span>Objetivo geral</h2>
+    <div class="resumo-box" style="border-left-color:var(--abacaxi);background:linear-gradient(120deg,var(--abacaxi-claro),#fff);">
+      <p style="margin-bottom:0;font-size:16px;">Implantar e consolidar, em <strong>cinco anos</strong>, uma rede integrada e rastreável de produção, multiplicação, validação, transferência e disponibilização de material propagativo de frutas vermelhas, abacaxi, banana e mandioca, articulando pesquisa, biofabricação, viveiros/jardins clonais, validação em campo e parcerias para a <strong>sustentabilidade pós-projeto</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 4. OBJETIVOS ESPECÍFICOS ===================== -->
+  <section class="alt">
+    <h2><span class="sec-num">4</span>Objetivos específicos</h2>
+    <div class="grid grid-2">
+      <div class="card"><h4><span class="ic">⚖️</span>Governança</h4><p>Estruturar uma governança multinstitucional com regras claras de decisão, execução, propriedade intelectual, licenciamento e prestação de contas.</p></div>
+      <div class="card"><h4><span class="ic">🏗️</span>Infraestrutura</h4><p>Implantar e/ou reformar estruturas-chave para produção e multiplicação de explantes, mudas, talos e manivas-sementes, integrando laboratórios, biofábricas, jardins clonais, viveiros e unidades demonstrativas.</p></div>
+      <div class="card"><h4><span class="ic">📋</span>Protocolos</h4><p>Padronizar protocolos técnicos para seleção de matrizes, indexação sanitária, micropropagação, multiplicação, aclimatização, manejo, expedição e monitoramento pós-entrega.</p></div>
+      <div class="card"><h4><span class="ic">🔗</span>Rastreabilidade</h4><p>Desenvolver e implantar sistema digital de rastreabilidade por lote, unidade produtiva, origem genética, status fitossanitário, movimentação e destino do material.</p></div>
+      <div class="card"><h4><span class="ic">🌱</span>Validação</h4><p>Validar, em diferentes ambientes, o desempenho agronômico e sanitário do material propagativo disponibilizado pelas instituições participantes.</p></div>
+      <div class="card"><h4><span class="ic">🎓</span>Capacitação</h4><p>Capacitar equipes técnicas, multiplicadores, parceiros e produtores para operação da rede e adoção dos protocolos padronizados.</p></div>
+      <div class="card"><h4><span class="ic">🤝</span>Parcerias</h4><p>Fomentar parcerias com empresas privadas e/ou startups para perenização das estruturas, expansão da oferta e sustentabilidade econômica do arranjo após o término do projeto.</p></div>
+      <div class="card"><h4><span class="ic">📊</span>Indicadores</h4><p>Construir indicadores gerenciais e técnicos para monitorar produção, qualidade, entrega, adoção, conformidade e impacto.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. METODOLOGIA ===================== -->
+  <section>
+    <h2><span class="sec-num">5</span>Metodologia</h2>
+    <div class="eixo"><div class="tag">EIXO<small>1</small></div><div><h4>Governança e desenho operacional</h4><p>Instalação do Comitê Diretor, Comitê Técnico-Científico, PMO do projeto e Núcleos Temáticos por cadeia produtiva; formalização dos acordos de cooperação; definição de fluxos decisórios, metas, indicadores, rotinas de reporte e política de uso compartilhado das estruturas.</p></div></div>
+    <div class="eixo"><div class="tag">EIXO<small>2</small></div><div><h4>Base genética, sanidade e materiais de referência</h4><p>Mapeamento, qualificação e priorização de materiais-matriz; critérios de identidade genética e sanidade; formação e/ou atualização de bancos de matrizes, jardins clonais e unidades de referência para explantes, mudas, talos e manivas-sementes.</p></div></div>
+    <div class="eixo"><div class="tag">EIXO<small>3</small></div><div><h4>Produção e multiplicação</h4><p>Integração entre micropropagação, seccionamento, multiplicação vegetativa, aclimatização, viveiros e unidades de distribuição; uso de protocolos por cultura para escalonamento seguro e previsível do fornecimento.</p></div></div>
+    <div class="eixo"><div class="tag">EIXO<small>4</small></div><div><h4>Rastreabilidade digital</h4><p>Desenvolvimento de plataforma com cadastro de matrizes, lotes, eventos operacionais, laudos, expedição e recebimento; identificação por QR Code; painéis gerenciais; trilha de auditoria; níveis de acesso para pesquisa, produção e parceiros externos.</p></div></div>
+    <div class="eixo"><div class="tag">EIXO<small>5</small></div><div><h4>Validação técnico-econômica</h4><p>Ensaios e unidades demonstrativas nas áreas de atuação das Unidades participantes para verificar sanidade, pegamento, uniformidade, desempenho vegetativo, perdas logísticas, aderência operacional e custo por unidade entregue.</p></div></div>
+    <div class="eixo"><div class="tag">EIXO<small>6</small></div><div><h4>Transferência de tecnologia e sustentabilidade</h4><p>Capacitações, dias de campo, materiais técnicos, protocolos operacionais, editais de credenciamento/licenciamento, parcerias com empresas privadas e startups e modelagem de negócios para continuidade das operações após o ciclo de fomento.</p></div></div>
+  </section>
+
+  <!-- ===================== 6. ESTRATÉGIAS DE AÇÃO ===================== -->
+  <section class="alt">
+    <h2><span class="sec-num">6</span>Estratégias de ação (Planos de Ação)</h2>
+    <div class="pa-grid">
+      <div class="pa pa-1">
+        <h4>PA1 — Governança, planejamento e conformidade</h4>
+        <ul>
+          <li>Constituir o Comitê Diretor, Comitê Técnico-Científico e PMO.</li>
+          <li>Firmar instrumentos jurídicos, plano de comunicação e matriz RACI.</li>
+          <li>Definir indicadores, baseline, ritos de monitoramento e auditoria.</li>
+        </ul>
+      </div>
+      <div class="pa pa-2">
+        <h4>PA2 — Estruturação técnico-produtiva e instalações</h4>
+        <ul>
+          <li>Diagnosticar e priorizar laboratórios, viveiros, jardins clonais e biofábricas.</li>
+          <li>Executar adequações físicas e operacionais nas estruturas selecionadas.</li>
+          <li>Implementar POPs e critérios mínimos de biossegurança, sanidade e rastreabilidade.</li>
+        </ul>
+      </div>
+      <div class="pa pa-3">
+        <h4>PA3 — Produção, multiplicação e validação</h4>
+        <ul>
+          <li>Produzir lotes piloto e lotes comerciais assistidos por cultura.</li>
+          <li>Implantar unidades demonstrativas e protocolos de validação agronômica.</li>
+          <li>Acompanhar desempenho, perdas, conformidade e satisfação dos usuários.</li>
+        </ul>
+      </div>
+      <div class="pa pa-4">
+        <h4>PA4 — Rastreabilidade, dados e inteligência operacional</h4>
+        <ul>
+          <li>Desenvolver a plataforma digital e aplicativo operacional.</li>
+          <li>Integrar cadastros de matrizes, lotes, laudos, expedição e destino.</li>
+          <li>Gerar dashboards executivos para tomada de decisão e auditoria.</li>
+        </ul>
+      </div>
+      <div class="pa pa-5 full">
+        <h4>PA5 — Transferência de tecnologia, negócios e perenização</h4>
+        <ul>
+          <li>Realizar capacitações, dias de campo e publicações técnicas.</li>
+          <li>Lançar chamada para parceiros privados e startups em rastreabilidade, bioinsumos, logística ou comercialização.</li>
+          <li>Estruturar modelo de sustentabilidade com credenciamento/licenciamento e carteira de serviços.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. CRONOGRAMA ===================== -->
+  <section>
+    <h2><span class="sec-num">7</span>Cronograma gerencial de 5 anos</h2>
+    <table class="crono">
+      <thead>
+        <tr><th>Frente</th><th>Ano 1</th><th>Ano 2</th><th>Ano 3</th><th>Ano 4</th><th>Ano 5</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Governança e acordos</td><td><div class="crono-cell c1">Implantação</div></td><td><div class="crono-cell c2">Aprimoramento</div></td><td><div class="crono-cell c3">Rotina</div></td><td><div class="crono-cell c4">Rotina</div></td><td><div class="crono-cell c5">Consolidação</div></td></tr>
+        <tr><td>Adequação de estruturas</td><td><div class="crono-cell c1">Projeto executivo</div></td><td><div class="crono-cell c2">Implantação</div></td><td><div class="crono-cell c3">Expansão</div></td><td><div class="crono-cell c4">Otimização</div></td><td><div class="crono-cell c5">Operação assistida</div></td></tr>
+        <tr><td>Protocolos e qualificação sanitária</td><td><div class="crono-cell c1">Padronização</div></td><td><div class="crono-cell c2">Validação</div></td><td><div class="crono-cell c3">Escala</div></td><td><div class="crono-cell c4">Escala</div></td><td><div class="crono-cell c5">Revisão final</div></td></tr>
+        <tr><td>Rastreabilidade digital</td><td><div class="crono-cell c1">Levantamento e desenho</div></td><td><div class="crono-cell c2">MVP e pilotos</div></td><td><div class="crono-cell c3">Integração plena</div></td><td><div class="crono-cell c4">Analytics</div></td><td><div class="crono-cell c5">Transferência/continuidade</div></td></tr>
+        <tr><td>Produção e distribuição</td><td><div class="crono-cell c1">Lotes piloto</div></td><td><div class="crono-cell c2">Lotes assistidos</div></td><td><div class="crono-cell c3">Escala regional</div></td><td><div class="crono-cell c4">Escala ampliada</div></td><td><div class="crono-cell c5">Modelo consolidado</div></td></tr>
+        <tr><td>Capacitação e TT</td><td><div class="crono-cell c1">Formação inicial</div></td><td><div class="crono-cell c2">Dias de campo</div></td><td><div class="crono-cell c3">Rede ampliada</div></td><td><div class="crono-cell c4">Rede ampliada</div></td><td><div class="crono-cell c5">Consolidação</div></td></tr>
+        <tr><td>Parcerias privadas/startups</td><td><div class="crono-cell c1">Mapeamento</div></td><td><div class="crono-cell c2">Chamamento</div></td><td><div class="crono-cell c3">Contratos-piloto</div></td><td><div class="crono-cell c4">Expansão</div></td><td><div class="crono-cell c5">Perenização</div></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== 8. GOVERNANÇA ===================== -->
+  <section class="alt">
+    <h2><span class="sec-num">8</span>Governança proposta</h2>
+
+    <div class="gov-top">COMITÊ DIRETOR<br><span style="font-weight:400;font-size:13px;">1 representante titular por instituição parceira • deliberação estratégica</span></div>
+    <div class="gov-line"></div>
+    <div class="gov-top" style="background:var(--verde);">COORDENAÇÃO GERAL — Embrapa Mandioca e Fruticultura</div>
+    <div class="gov-line"></div>
+    <div class="gov-grid">
+      <div class="gov-node"><strong>Coordenações Temáticas</strong><span>Mandioca · Abacaxi · Banana · Frutas Vermelhas — gestão técnica por cultura, protocolos, metas, validação e TT.</span></div>
+      <div class="gov-node"><strong>PMO / Secretaria Executiva</strong><span>Fapeg + apoio das Unidades — gestão administrativo-financeira, contratos, bolsas, aquisições, riscos e prestação de contas.</span></div>
+      <div class="gov-node"><strong>Núcleo de Produção e Escala</strong><span>Campo Biotecnologia + equipes — escalonamento produtivo, biofabricação, aclimatização e eficiência operacional.</span></div>
+      <div class="gov-node"><strong>Núcleo de Rastreabilidade e Dados</strong><span>Embrapa + parceiro privado/startup — plataforma digital, integração de dados, indicadores, auditoria e painéis.</span></div>
+      <div class="gov-node"><strong>Comitê de Inovação e Parcerias</strong><span>Instituições do projeto + convidados — modelos de negócio, licenciamento, credenciamento e estratégia de continuidade.</span></div>
+      <div class="gov-node"><strong>Comitê Técnico-Científico</strong><span>Pesquisadores das Unidades — harmonização de protocolos, qualidade genética/fitossanitária e validação científica.</span></div>
+    </div>
+
+    <h3>Papéis e responsabilidades das instituições</h3>
+    <table>
+      <thead><tr><th>Instituição</th><th>Papel principal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Embrapa Mandioca e Fruticultura</strong></td><td>Coordenação geral; liderança em mandioca, abacaxi e banana; protocolos; relacionamento institucional; integração da transferência de tecnologia.</td></tr>
+        <tr><td><strong>Embrapa Semiárido</strong></td><td>Validação em condições semiáridas; manejo e desempenho em sistemas irrigados; apoio à implantação de unidades demonstrativas e capacitações regionais.</td></tr>
+        <tr><td><strong>Embrapa Clima Temperado</strong></td><td>Coordenação do componente de frutas vermelhas; materiais-matriz; protocolos de multiplicação e sanidade; apoio à rede de referência em pequenas frutas.</td></tr>
+        <tr><td><strong>Campo Biotecnologia Vegetal e Comércio</strong></td><td>Produção em escala, micropropagação, aclimatização, suporte à implantação de fluxos industriais e apoio ao modelo de negócio pós-projeto.</td></tr>
+        <tr><td><strong>Fapeg</strong></td><td>Gestão administrativo-financeira, apoio à contratação, bolsas, compras, governança documental, compliance e prestação de contas.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== 9. PERENIZAÇÃO ===================== -->
+  <section>
+    <h2><span class="sec-num">9</span>Estratégia de perenização</h2>
+    <div class="pere-flow">
+      <div class="pere-step">Credenciamento de biofábricas, viveiros, jardins clonais e multiplicadores licenciados</div>
+      <span class="arrow">→</span>
+      <div class="pere-step">Parceria com startup/agtech para plataforma de rastreabilidade e serviços</div>
+      <span class="arrow">→</span>
+      <div class="pere-step">Modelo de receitas: material propagativo, serviços técnicos, auditorias, capacitações e plataforma</div>
+      <span class="arrow">→</span>
+      <div class="pere-step">Operação continuada com carteira mínima de clientes e selo de conformidade</div>
+    </div>
+    <ul class="lista verde">
+      <li>Credenciamento progressivo de biofábricas, viveiros, jardins clonais e multiplicadores licenciados.</li>
+      <li>Parceria com startup/agtech para plataforma digital de rastreabilidade e serviços associados.</li>
+      <li>Modelo de receitas baseado em fornecimento de material propagativo, serviços técnicos, auditorias, capacitações e manutenção da plataforma.</li>
+      <li>Plano de transição para operação continuada ao final do projeto, com carteira mínima de clientes e acordos operacionais de longo prazo.</li>
+      <li>Estratégia de marca e selo de conformidade para reforçar origem, sanidade, rastreabilidade e reputação da rede.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 10. RESULTADOS ESPERADOS ===================== -->
+  <section class="alt">
+    <h2><span class="sec-num">10</span>Resultados esperados</h2>
+    <ul class="lista">
+      <li>Rede multinstitucional formalizada e operando com governança, indicadores e rotinas de decisão.</li>
+      <li>Estruturas implantadas e/ou reformadas para produção, multiplicação, aclimatização e distribuição.</li>
+      <li>Protocolos harmonizados por cultura, com trilha de qualidade genética e fitossanitária.</li>
+      <li>Sistema digital de rastreabilidade implantado, com identificação por lote e QR Code.</li>
+      <li>Oferta recorrente de material propagativo rastreado para quatro cadeias prioritárias.</li>
+      <li>Base técnica para credenciamento/licenciamento de agentes multiplicadores e parceiros privados.</li>
+      <li>Rede de capacitação e transferência de tecnologia fortalecida nas regiões de atuação.</li>
+      <li>Modelo de sustentabilidade pós-projeto definido e em implementação.</li>
+    </ul>
+
+    <h3>Metas e indicadores ao final de 5 anos</h3>
+    <div class="kpi-grid" style="margin-bottom:18px;">
+      <div class="kpi"><div class="big">3–6</div><div class="lbl">Estruturas qualificadas, implantadas/reformadas e integradas</div></div>
+      <div class="kpi"><div class="big">12+</div><div class="lbl">POPs e protocolos harmonizados</div></div>
+      <div class="kpi"><div class="big">1</div><div class="lbl">Plataforma de rastreabilidade com dashboards e QR Code</div></div>
+      <div class="kpi"><div class="big">4</div><div class="lbl">Cadeias produtivas estruturadas</div></div>
+      <div class="kpi"><div class="big">20+</div><div class="lbl">Capacitações: cursos, dias de campo e oficinas</div></div>
+      <div class="kpi"><div class="big">6+</div><div class="lbl">Parceiros externos credenciados/licenciados</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Indicador</th><th>Meta ao final de 5 anos</th></tr></thead>
+      <tbody>
+        <tr><td>Estruturas qualificadas</td><td>3 a 6 estruturas implantadas/reformadas e integradas</td></tr>
+        <tr><td>Protocolos padronizados</td><td>Mínimo de 12 POPs e protocolos harmonizados</td></tr>
+        <tr><td>Plataforma de rastreabilidade</td><td>1 plataforma operacional com dashboards e QR Code</td></tr>
+        <tr><td>Materiais/cadeias atendidas</td><td>4 cadeias produtivas estruturadas</td></tr>
+        <tr><td>Capacitações realizadas</td><td>Mínimo de 20 ações entre cursos, dias de campo e oficinas</td></tr>
+        <tr><td>Parceiros externos credenciados/licenciados</td><td>Ao menos 6 parceiros entre empresas, viveiros, biofábricas ou startups</td></tr>
+        <tr><td>Relatórios gerenciais</td><td>Relatórios trimestrais e revisões anuais consolidadas</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== 11. RISCOS ===================== -->
+  <section>
+    <h2><span class="sec-num">11</span>Riscos do projeto</h2>
+    <table>
+      <thead><tr><th>Risco</th><th style="width:90px;">Prob.</th><th style="width:90px;">Impacto</th><th>Mitigação</th></tr></thead>
+      <tbody>
+        <tr><td>Atraso em obras, aquisições ou adequações</td><td><span class="badge b-medio">Média</span></td><td><span class="badge b-alto">Alto</span></td><td>Planejamento executivo antecipado, priorização de itens críticos, acompanhamento mensal pelo PMO e plano de contingência logística.</td></tr>
+        <tr><td>Problemas fitossanitários em matrizes ou lotes</td><td><span class="badge b-medio">Média</span></td><td><span class="badge b-alto">Alto</span></td><td>Indexação sanitária, quarentena, descarte rastreado, auditorias e redundância de materiais-matriz.</td></tr>
+        <tr><td>Baixa adesão de produtores/parceiros ao material rastreado</td><td><span class="badge b-medio">Média</span></td><td><span class="badge b-medio">Médio</span></td><td>Demonstração de valor, capacitações, unidades de validação, comunicação orientada a benefícios e estratégia comercial gradual.</td></tr>
+        <tr><td>Integração insuficiente entre instituições</td><td><span class="badge b-baixo">Baixa/Média</span></td><td><span class="badge b-alto">Alto</span></td><td>Governança formal, matriz de responsabilidades, reuniões executivas periódicas e mecanismo de resolução de conflitos.</td></tr>
+        <tr><td>Descontinuidade de financiamento</td><td><span class="badge b-medio">Média</span></td><td><span class="badge b-alto">Alto</span></td><td>Faseamento do projeto, carteira de cofinanciadores, receitas de serviços e aceleração do modelo de perenização.</td></tr>
+        <tr><td>Dependência excessiva de fornecedor ou tecnologia específica</td><td><span class="badge b-medio">Média</span></td><td><span class="badge b-medio">Médio</span></td><td>Arquitetura aberta para dados, documentação de processos, treinamento cruzado e diversificação de parceiros.</td></tr>
+        <tr><td>Eventos climáticos extremos ou restrições regionais</td><td><span class="badge b-medio">Média</span></td><td><span class="badge b-medio">Médio/Alto</span></td><td>Distribuição geográfica das unidades, protocolos adaptativos e planos alternativos de produção/distribuição.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== 12. REFERÊNCIAS ===================== -->
+  <section class="alt">
+    <h2><span class="sec-num">12</span>Referências-base e inspiração institucional</h2>
+    <ul class="lista refs">
+      <li><strong>Embrapa – Reniva:</strong> Rede de multiplicação e transferência de manivas-semente de mandioca com qualidade genética e fitossanitária — embrapa.br/busca-de-solucoes-tecnologicas (produto-servico/7352)</li>
+      <li><strong>Embrapa – Rede Ananás:</strong> Pesquisa desenvolve duas variedades de abacaxi resistentes à principal doença da cultura — embrapa.br/busca-de-noticias (noticia/104392538)</li>
+      <li><strong>Embrapa – Abacaxi:</strong> embrapa.br/mandioca-e-fruticultura/cultivos/abacaxi</li>
+      <li><strong>Embrapa – Banana:</strong> Transferência de mudas de variedades de banana lançadas pela Embrapa Mandioca e Fruticultura — embrapa.br/busca-de-publicacoes (publicacao/937080)</li>
+      <li><strong>Campo Biotecnologia Vegetal:</strong> campo.com.br/site/biotecnologia/</li>
+      <li><strong>Fapeg – Quem somos:</strong> fapeg.org.br/quem-somos</li>
+      <li><strong>Embrapa – Pequenas Frutas:</strong> materiais de referência da Embrapa Clima Temperado — infoteca.cnptia.embrapa.br (500 perguntas pequenas frutas)</li>
+    </ul>
+  </section>
+
+  <footer>
+    <strong>REDE PROPAGAR</strong> — Projeto executivo e gerencial • 60 meses<br>
+    Coordenação: Embrapa Mandioca e Fruticultura • Embrapa Semiárido • Embrapa Clima Temperado • Campo Biotecnologia Vegetal e Comércio • Fapeg<br>
+    Versão 11/06/2026
+  </footer>
+
+</div>
+</body>
+</html>
